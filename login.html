@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>QuesosMorelos 🧀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:linear-gradient(135deg,#facc15,#f59e0b,#fde68a);
+}
+
+/* FONDO */
+.fondo{
+  position:absolute;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:.5;
+  animation:mover 10s infinite alternate;
+}
+
+.blob1{
+  width:300px;
+  height:300px;
+  background:#fff7cc;
+  top:-50px;
+  left:-50px;
+}
+
+.blob2{
+  width:350px;
+  height:350px;
+  background:#fbbf24;
+  bottom:-80px;
+  right:-80px;
+}
+
+@keyframes mover{
+  from{transform:translateY(0);}
+  to{transform:translateY(40px);}
+}
+
+/* PARTICULAS */
+.particula{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+  animation:flotar linear infinite;
+}
+
+.p1{width:20px;height:20px;left:10%;bottom:-20px;animation-duration:9s;}
+.p2{width:14px;height:14px;left:70%;bottom:-30px;animation-duration:7s;}
+.p3{width:25px;height:25px;left:40%;bottom:-25px;animation-duration:11s;}
+.p4{width:12px;height:12px;left:85%;bottom:-10px;animation-duration:6s;}
+
+@keyframes flotar{
+  from{transform:translateY(0px);opacity:0;}
+  to{transform:translateY(-110vh);opacity:1;}
+}
+
+/* CARD */
+.login-card{
+  position:relative;
+  width:900px;
+  max-width:95%;
+  min-height:550px;
+  display:flex;
+  border-radius:35px;
+  overflow:hidden;
+
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,.25);
+
+  box-shadow:0 10px 40px rgba(0,0,0,.15);
+
+  animation:entrada 1s ease;
+}
+
+@keyframes entrada{
+  from{opacity:0;transform:translateY(30px) scale(.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* IZQUIERDA */
+.left{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+  color:white;
+}
+
+.logo-left img{
+  width:180px;
+  height:180px;
+  object-fit:contain;
+  border-radius:30px;
+  background:rgba(255,255,255,.2);
+  padding:15px;
+  transition:.4s;
+}
+
+.logo-left img:hover{
+  transform:scale(1.07) rotate(3deg);
+}
+
+.left h1{
+  font-size:55px;
+  margin-bottom:20px;
+}
+
+.left p{
+  max-width:350px;
+  font-size:18px;
+  line-height:1.7;
+}
+
+/* DERECHA */
+.right{
+  width:400px;
+  background:rgba(255,255,255,.95);
+  padding:45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.right h2{
+  font-size:32px;
+  margin-bottom:20px;
+  color:#111827;
+  text-align:center;
+}
+
+/* INPUTS */
+.input-box{
+  margin-bottom:18px;
+  position:relative;
+}
+
+.input-box input{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  background:#f3f4f6;
+  outline:none;
+  font-size:15px;
+}
+
+.toggle-pass{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+}
+
+/* BOTONES */
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:10px;
+  transition:.3s;
+  font-size:15px;
+}
+
+.btn-login{
+  background:#3b82f6;
+  color:white;
+}
+
+.btn-login:hover{
+  background:#2563eb;
+}
+
+.btn-register{
+  background:#22c55e;
+  color:white;
+}
+
+.btn-register:hover{
+  background:#16a34a;
+}
+
+/* EXTRA + QR */
+.extra{
+  text-align:center;
+  margin-top:20px;
+  font-size:14px;
+  color:#6b7280;
+  line-height:1.7;
+}
+
+.instagram-box{
+  margin-top:20px;
+}
+
+.instagram-box p{
+  margin-bottom:10px;
+}
+
+.qr{
+  width:120px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  transition:.3s;
+  cursor:pointer;
+}
+
+.qr:hover{
+  transform:scale(1.08) rotate(2deg);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+  <!-- IZQUIERDA -->
+  <div class="left">
+
+    <div class="logo-left">
+      <img src="WhatsApp Image 2026-05-27 at 7.39.13 PM.jpeg">
+    </div>
+
+    <h1>🧀 QuesosMorelos</h1>
+
+    <p>Comparte publicaciones, comenta y descubre el mundo del queso.</p>
+
+  </div>
+
+  <!-- DERECHA -->
+  <div class="right">
+
+    <h2>Bienvenido 👋</h2>
+
+    <div class="input-box">
+      <input id="correo" type="text" placeholder="CORREO ELECTRÓNICO">
+    </div>
+
+    <div class="input-box">
+      <input id="password" type="password" placeholder="CONTRASEÑA">
+      <span class="toggle-pass" onclick="togglePass()">👁️</span>
+    </div>
+
+    <button class="btn-login" onclick="entrar()">Iniciar sesión</button>
+    <button class="btn-register" onclick="registrar()">Crear cuenta</button>
+
+    <!-- 🔥 QR REGRESADO -->
+    <div class="extra">
+
+      🧀 Comunidad oficial de Quesos del CecyTea plantel Satélite Morelos
+
+      <div class="instagram-box">
+
+        <p>Síguenos en Instagram 📸</p>
+
+        <a href="https://www.instagram.com/quesos_morelos_cecytea/" target="_blank">
+          <img src="WhatsApp Image 2026-05-27 at 7.39.37 PM.jpeg" class="qr">
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+
+
+function togglePass(){
+  password.type = password.type === "password" ? "text" : "password";
+}
+
+/* REGISTRO CORREGIDO */
+async function registrar(){
+  const u = correo.value.trim();
+  const p = password.value.trim();
+
+  if(!u || !p){
+    Swal.fire("Completa todos los campos 🧀");
+    return;
+  }
+
+  try {
+    const res = await fetch('http://localhost:3000/usuarios/registro', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: u, password: p })
+    });
+
+    const data = await res.json();
+
+    if(!res.ok){
+      Swal.fire("Error: " + data.error);
+      return;
+    }
+
+    localStorage.setItem("usuarioActual", JSON.stringify(data.usuario));
+
+    Swal.fire({
+      icon:'success',
+      title:'Cuenta creada 🧀',
+      timer:1500,
+      showConfirmButton:false
+    });
+
+    setTimeout(()=>{
+      window.location.href = "perfil.html";
+    },1500);
+
+  } catch(e) {
+    Swal.fire("No se pudo conectar al servidor ❌");
+  }
+}
+
+/* LOGIN */
+async function entrar(){
+  const u = correo.value.trim();
+  const p = password.value.trim();
+
+  try {
+    const res = await fetch('http://localhost:3000/usuarios/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: u, password: p })
+    });
+
+    const data = await res.json();
+
+    if(!res.ok){
+      Swal.fire("Datos incorrectos ❌");
+      return;
+    }
+
+    localStorage.setItem("usuarioActual", JSON.stringify(data.usuario));
+
+    Swal.fire({
+      icon:'success',
+      title:'Bienvenido 🧀',
+      timer:1200,
+      showConfirmButton:false
+    });
+
+    setTimeout(()=>{
+      window.location.href = "quesomorelos.html";
+    },1200);
+
+  } catch(e) {
+    Swal.fire("No se pudo conectar al servidor ❌");
+  }
+}
+
+</script>
+
+</body>
+</html>

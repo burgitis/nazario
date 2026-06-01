@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuesosMorelos🧀</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --amarillo:#facc15;
+  --fondo:#fffdf5;
+  --texto:#1f2937;
+  --gris:#6b7280;
+  --azul:#3b82f6;
+  --azul-hover:#2563eb;
+  --verde:#22c55e;
+  --rojo:#ef4444;
+  --tarjeta:rgba(255,255,255,.9);
+  --sombra: 0 8px 20px rgba(0,0,0,.08);
+}
+
+body.modo-oscuro{
+  --fondo:#111827;
+  --texto:#ffffff;
+  --gris:#cbd5e1;
+  --tarjeta:rgba(31,41,55,.95);
+  background:#111827;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(to bottom right, #fff7cc, #fffdf5);
+  color:var(--texto);
+  transition:.3s;
+}
+
+.container{ display:flex; min-height:100vh; }
+
+.sidebar{
+  width:320px;
+  background: linear-gradient(to bottom, #facc15, #fbbf24);
+  padding:25px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto;
+}
+
+.logo{ font-size:32px; font-weight:700; margin-bottom:30px; }
+
+.card{
+  background:var(--tarjeta);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--sombra);
+  margin-bottom:25px;
+}
+
+.perfil{ text-align:center; }
+
+.perfil img{
+  width:110px; height:110px;
+  border-radius:50%; object-fit:cover;
+  border:5px solid white; cursor:pointer; transition:.3s;
+}
+
+.perfil img:hover{ transform:scale(1.05); }
+.perfil h3{ margin-top:12px; font-size:22px; }
+.perfil p{ color:var(--gris); }
+
+.input-estilo, textarea, input[type="text"]{
+  width:100%; padding:12px; border:none; outline:none;
+  border-radius:14px; margin-top:10px; background:#f3f4f6;
+  font-family:'Poppins';
+}
+
+body.modo-oscuro textarea,
+body.modo-oscuro input[type="text"]{ background:#1f2937; color:white; }
+
+button{
+  border:none; outline:none; padding:12px 18px;
+  border-radius:14px; cursor:pointer; font-weight:600;
+  transition:.2s; margin-top:12px;
+}
+
+button:hover{ transform:translateY(-2px); }
+
+.btn-azul{ background:var(--azul); color:white; }
+.btn-azul:hover{ background:var(--azul-hover); }
+.btn-verde{ background:var(--verde); color:white; }
+.btn-rojo{ background:var(--rojo); color:white; }
+
+.btn-instagram{
+  display:flex; align-items:center; justify-content:center;
+  gap:10px; width:100%; margin-bottom:20px; padding:14px;
+  border-radius:16px; text-decoration:none; font-weight:600; color:white;
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  box-shadow: 0 8px 20px rgba(221,42,123,.35); transition:.3s;
+}
+
+.btn-instagram:hover{
+  transform:translateY(-2px);
+  box-shadow: 0 10px 25px rgba(221,42,123,.45);
+}
+
+.boton-subir{
+  display:inline-block; width:100%; margin-top:15px; padding:14px;
+  border-radius:16px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color:white; font-weight:600; cursor:pointer; transition:.3s;
+  text-align:center; box-shadow: 0 8px 20px rgba(59,130,246,.35);
+}
+
+.boton-subir:hover{
+  transform:translateY(-2px);
+  box-shadow: 0 10px 25px rgba(59,130,246,.45);
+}
+
+.boton-subir input{ display:none; }
+
+.feed{ flex:1; padding:30px; }
+
+.crear-post, .post{
+  background:var(--tarjeta); backdrop-filter:blur(10px);
+  border-radius:25px; padding:25px; margin-bottom:25px;
+  box-shadow:var(--sombra);
+}
+
+.post{ animation:fade .3s ease; }
+
+@keyframes fade{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.post-header{ display:flex; align-items:center; gap:15px; }
+
+.post-header img{ width:60px; height:60px; border-radius:50%; object-fit:cover; }
+
+.fecha{ color:var(--gris); font-size:13px; }
+.post-text{ margin-top:15px; line-height:1.7; }
+
+.post-img{ width:100%; margin-top:15px; border-radius:20px; max-height:500px; object-fit:cover; }
+
+.reacciones{ display:flex; gap:18px; margin-top:15px; flex-wrap:wrap; }
+
+.reacciones span{ cursor:pointer; user-select:none; transition:.2s; }
+.reacciones span:hover{ transform:scale(1.1); }
+
+.comentario{ background:#f3f4f6; padding:12px; border-radius:15px; margin-top:12px; }
+body.modo-oscuro .comentario{ background:#1f2937; }
+
+.usuario{ color:#16a34a; font-weight:600; }
+
+.mini-post{
+  background:white; border-radius:12px; padding:12px;
+  margin-top:10px; cursor:pointer; transition:.2s;
+}
+
+.mini-post:hover{ transform:scale(1.02); }
+body.modo-oscuro .mini-post{ background:#1f2937; }
+
+.toast{
+  position:fixed; top:20px; right:20px; background:#111827; color:white;
+  padding:15px 20px; border-radius:14px; opacity:0;
+  transform:translateY(-20px); transition:.3s; z-index:9999;
+}
+
+.toast.show{ opacity:1; transform:translateY(0); }
+
+.image-modal{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,.85); display:flex; justify-content:center;
+  align-items:center; opacity:0; pointer-events:none; transition:.3s; z-index:999;
+}
+
+.image-modal.active{ opacity:1; pointer-events:auto; }
+.modal-image{ max-width:90%; max-height:90%; border-radius:20px; }
+
+.close-modal{ position:absolute; top:20px; right:30px; color:white; font-size:30px; cursor:pointer; }
+
+.perfil-publico{ text-align:center; }
+
+.perfil-publico img{
+  width:130px; height:130px; border-radius:50%; object-fit:cover;
+  border:5px solid white; margin-bottom:15px;
+}
+
+.perfil-publico h2{ margin-bottom:10px; }
+.perfil-publico p{ color:var(--gris); }
+
+@media(max-width:900px){
+  .container{ flex-direction:column; }
+  .sidebar{ width:100%; height:auto; position:relative; }
+}
+
+/* BOTON DIAGRAMA */
+#btnDiagrama{
+  width:85%; padding:14px; margin:20px auto; display:block;
+  border:none; border-radius:15px;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:white; font-size:16px; font-weight:bold; cursor:pointer;
+}
+
+#ventanaDiagrama{
+  display:none; position:fixed; inset:0;
+  width:100vw; height:100vh; background:rgba(0,0,0,0.92);
+  z-index:999999999; justify-content:center; align-items:center;
+}
+
+#ventanaDiagrama img{
+  width:85%; max-width:1100px; max-height:90vh;
+  object-fit:contain; border-radius:20px;
+}
+
+#cerrarDiagrama{
+  position:absolute; top:20px; right:35px;
+  color:white; font-size:45px; cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">🧀 QuesosMorelos</div>
+
+    <a href="https://www.instagram.com/quesos_morelos_cecytea/" target="_blank" class="btn-instagram">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="22">
+      Instagram
+    </a>
+
+    <button onclick="abrirDiagrama()" id="btnDiagrama">📊 Mostrar diagrama</button>
+
+    <!-- PERFIL -->
+    <div class="card perfil">
+
+      <img id="fotoPerfil">
+      <h3 id="nombrePerfil"></h3>
+      <p id="bioPerfil"></p>
+
+      <button class="btn-azul" onclick="abrirEditorPerfil()">Editar perfil ✏️</button>
+      <button class="btn-verde" onclick="cambiarModoOscuro()">🌙 Modo oscuro</button>
+
+      <div id="editorPerfil" style="display:none;">
+
+        <input type="text" id="nuevoNombre" placeholder="Nuevo nombre" class="input-estilo">
+        <textarea id="nuevaBio" placeholder="Nueva descripción" class="input-estilo"></textarea>
+
+        <label class="boton-subir">
+          📸 Cambiar foto de perfil
+          <input type="file" id="nuevaFoto" accept="image/*">
+        </label>
+
+        <button class="btn-verde" onclick="guardarPerfil()">Guardar cambios ✅</button>
+
+      </div>
+
+    </div>
+
+    <!-- BUSCADOR -->
+    <div class="card">
+      <h3>🔍 Buscar perfiles</h3>
+      <input type="text" id="buscar" placeholder="Buscar usuario...">
+      <div id="listaPerfiles"></div>
+    </div>
+
+    <!-- MIS POSTS -->
+    <div class="card">
+      <h3>📌 Mis publicaciones</h3>
+      <div id="misPublicaciones"></div>
+    </div>
+
+  </div>
+
+  <!-- FEED -->
+  <div class="feed">
+
+    <div class="crear-post">
+      <h2>Crear publicación</h2>
+      <textarea id="nuevoTexto" placeholder="¿Qué queso has probado hoy?"></textarea>
+
+      <label class="boton-subir">
+        🖼️ Subir imagen
+        <input type="file" id="nuevaImagen" accept="image/*">
+      </label>
+
+      <img id="previewImagen" style="width:100%;margin-top:15px;border-radius:20px;display:none;">
+      <br>
+      <button class="btn-azul" onclick="crearPublicacion()">Publicar 🚀</button>
+    </div>
+
+    <div id="posts"></div>
+
+  </div>
+
+</div>
+
+<!-- MODAL IMAGEN -->
+<div class="image-modal" id="imageModal">
+  <span class="close-modal" id="cerrarModal">✖</span>
+  <img id="imagenModal" class="modal-image">
+</div>
+
+<!-- MODAL PERFIL PUBLICO -->
+<div class="image-modal" id="modalPerfil">
+  <div class="card" style="width:90%;max-width:700px;max-height:90vh;overflow:auto;position:relative;">
+    <span id="cerrarPerfil" style="position:absolute;top:15px;right:20px;font-size:28px;cursor:pointer;">✖</span>
+    <div id="contenidoPerfil"></div>
+  </div>
+</div>
+
+<!-- MODAL POST -->
+<div class="image-modal" id="modalPost">
+  <div class="card" style="width:90%;max-width:700px;max-height:90vh;overflow:auto;position:relative;">
+    <span id="cerrarModalPost" style="position:absolute;top:15px;right:20px;cursor:pointer;font-size:25px;">✖</span>
+    <div id="contenidoModalPost"></div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR POST -->
+<div class="image-modal" id="modalEditarPost">
+  <div class="card" style="width:90%;max-width:600px;">
+    <h2>✏️ Editar publicación</h2>
+    <textarea id="editTexto" style="width:100%;height:120px;margin-top:10px;"></textarea>
+    <button class="btn-verde" onclick="guardarEdicion()">Guardar cambios</button>
+    <button class="btn-rojo" onclick="cerrarEditar()">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL BORRAR POST -->
+<div class="image-modal" id="modalBorrarPost">
+  <div class="card" style="width:90%;max-width:500px;text-align:center;">
+    <h2>🗑️ ¿Eliminar publicación?</h2>
+    <button class="btn-rojo" onclick="confirmarBorrado()">Eliminar</button>
+    <button class="btn-verde" onclick="cerrarBorrar()">Cancelar</button>
+  </div>
+</div>
+
+<!-- VENTANA DIAGRAMA -->
+<div id="ventanaDiagrama">
+  <span id="cerrarDiagrama" onclick="cerrarDiagrama()">✖</span>
+  <img src="WhatsApp Image 2026-05-27 at 7.38.46 PM.jpeg" alt="Diagrama">
+</div>
+
+<script>
+
+/* ================================
+   USUARIO ACTUAL
+================================ */
+
+let usuarioActual = JSON.parse(localStorage.getItem("usuarioActual"));
+
+if(!usuarioActual){
+  window.location.href = "loginqueso.html";
+}
+
+let publicaciones = [];
+let postEditando = null;
+let postBorrando = null;
+
+const palabrasBloqueadas = ["spam","idiota","tonto"];
+
+/* ================================
+   CARGAR PUBLICACIONES DESDE DB
+================================ */
+
+async function cargarPublicacionesDesdeDB(){
+  try {
+    const res = await fetch('http://localhost:3000/publicaciones');
+    publicaciones = await res.json();
+    cargarPosts();
+    cargarPerfiles();
+  } catch(e) {
+    console.error('Error cargando publicaciones', e);
+  }
+}
+
+/* ================================
+   TOAST
+================================ */
+
+function mostrarToast(texto){
+  const toast = document.getElementById("toast");
+  toast.textContent = texto;
+  toast.classList.add("show");
+  setTimeout(()=>{ toast.classList.remove("show"); }, 2500);
+}
+
+/* ================================
+   UTILIDADES
+================================ */
+
+function escaparHTML(texto){
+  return texto
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+
+function formatearFecha(fecha){
+  return new Date(fecha).toLocaleString("es-MX",{
+    dateStyle:"medium", timeStyle:"short"
+  });
+}
+
+function pintarHashtags(texto){
+  return escaparHTML(texto).replace(
+    /#(\w+)/g,
+    `<span style="color:#3b82f6;font-weight:600;">#$1</span>`
+  );
+}
+
+/* ================================
+   MODO OSCURO
+================================ */
+
+function cambiarModoOscuro(){
+  document.body.classList.toggle("modo-oscuro");
+  localStorage.setItem("modoOscuro", document.body.classList.contains("modo-oscuro"));
+}
+
+if(localStorage.getItem("modoOscuro") === "true"){
+  document.body.classList.add("modo-oscuro");
+}
+
+/* ================================
+   PERFIL
+================================ */
+
+function cargarPerfil(){
+  document.getElementById("nombrePerfil").textContent = usuarioActual.nombre;
+  document.getElementById("bioPerfil").textContent = usuarioActual.bio || "";
+  document.getElementById("fotoPerfil").src = usuarioActual.fotoPerfil || usuarioActual.foto || "https://i.imgur.com/2DhmtJ4.png";
+}
+
+function abrirEditorPerfil(){
+  const editor = document.getElementById("editorPerfil");
+  editor.style.display = editor.style.display === "block" ? "none" : "block";
+}
+
+async function guardarPerfil(){
+  const nombre = document.getElementById("nuevoNombre").value;
+  const bio = document.getElementById("nuevaBio").value;
+  const archivo = document.getElementById("nuevaFoto").files[0];
+
+  if(nombre.trim()){ usuarioActual.nombre = nombre; }
+  if(bio.trim()){ usuarioActual.bio = bio; }
+
+  async function finalizar(){
+    try {
+      const res = await fetch(`http://localhost:3000/usuarios/${usuarioActual._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: usuarioActual.nombre,
+          bio: usuarioActual.bio,
+          foto: usuarioActual.fotoPerfil || usuarioActual.foto
+        })
+      });
+      const data = await res.json();
+      localStorage.setItem("usuarioActual", JSON.stringify(data.usuario));
+      cargarPerfil();
+      cargarPublicacionesDesdeDB();
+      document.getElementById("editorPerfil").style.display = "none";
+      mostrarToast("Perfil actualizado ✅");
+    } catch(e) {
+      mostrarToast("Error al actualizar perfil ❌");
+    }
+  }
+
+  if(archivo){
+    const lector = new FileReader();
+    lector.onload = function(e){
+      usuarioActual.fotoPerfil = e.target.result;
+      finalizar();
+    };
+    lector.readAsDataURL(archivo);
+  } else {
+    finalizar();
+  }
+}
+
+/* ================================
+   PREVIEW IMAGEN
+================================ */
+
+document.getElementById("nuevaImagen").addEventListener("change", function(){
+  const archivo = this.files[0];
+  if(archivo){
+    const preview = document.getElementById("previewImagen");
+    preview.src = URL.createObjectURL(archivo);
+    preview.style.display = "block";
+  }
+});
+
+/* ================================
+   POSTS
+================================ */
+
+function cargarPosts(){
+  const posts = document.getElementById("posts");
+  posts.innerHTML = "";
+
+  publicaciones.forEach((p, i) => {
+
+    let comentariosHTML = "";
+
+    p.comentarios?.forEach(c => {
+      comentariosHTML += `
+      <div class="comentario">
+        <div class="usuario">${c.autor?.nombre || 'Usuario'}</div>
+        <div>${escaparHTML(c.contenido || '')}</div>
+      </div>`;
+    });
+
+    posts.innerHTML += `
+    <div class="post">
+
+      <div class="post-header">
+        <img src="${p.autor?.fotoPerfil || 'https://i.imgur.com/2DhmtJ4.png'}">
+        <div>
+          <h3>${p.autor?.nombre || 'Usuario'}</h3>
+          <div class="fecha">${formatearFecha(p.fechaCreacion)}</div>
+        </div>
+      </div>
+
+      <div class="post-text">${pintarHashtags(p.contenido || '')}</div>
+
+      ${p.imagen ? `<img class="post-img" src="${p.imagen}">` : ""}
+
+      <div class="reacciones">
+        <span onclick="darLike(${i})">❤️ ${p.likes?.length || 0}</span>
+        <span onclick="darDislike(${i})">👎 ${p.dislikes?.length || 0}</span>
+        ${p.autor?._id === usuarioActual._id ? `
+          <span onclick="editarPost(${i})">✏️ Editar</span>
+          <span onclick="borrarPost(${i})">🗑️ Eliminar</span>
+        ` : ""}
+      </div>
+
+      <div style="margin-top:15px;">
+        <textarea id="input-${i}" placeholder="Escribe un comentario..."></textarea>
+        <button class="btn-azul" onclick="comentar(${i})">Comentar 💬</button>
+      </div>
+
+      <div style="margin-top:15px;">${comentariosHTML}</div>
+
+    </div>`;
+  });
+
+  cargarMisPosts();
+}
+
+/* ================================
+   CREAR PUBLICACION
+================================ */
+
+function crearPublicacion(){
+  const texto = document.getElementById("nuevoTexto").value;
+  const archivo = document.getElementById("nuevaImagen").files[0];
+
+  if(texto.trim() === "" && !archivo){ return; }
+
+  for(let palabra of palabrasBloqueadas){
+    if(texto.toLowerCase().includes(palabra)){
+      mostrarToast("Texto bloqueado 🚫");
+      return;
+    }
+  }
+
+  async function agregar(imagen){
+    try {
+      await fetch('http://localhost:3000/publicaciones', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          autor: usuarioActual._id,
+          contenido: texto,
+          imagen: imagen
+        })
+      });
+      document.getElementById("nuevoTexto").value = "";
+      document.getElementById("nuevaImagen").value = "";
+      document.getElementById("previewImagen").style.display = "none";
+      mostrarToast("Publicación creada 🚀");
+      cargarPublicacionesDesdeDB();
+    } catch(e) {
+      mostrarToast("Error al publicar ❌");
+    }
+  }
+
+  if(archivo){
+    const lector = new FileReader();
+    lector.onload = function(e){ agregar(e.target.result); };
+    lector.readAsDataURL(archivo);
+  } else {
+    agregar("");
+  }
+}
+
+/* ================================
+   LIKE / DISLIKE
+================================ */
+
+async function darLike(id){
+  const post = publicaciones[id];
+  try {
+    await fetch(`http://localhost:3000/publicaciones/like/${post._id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usuarioId: usuarioActual._id })
+    });
+    cargarPublicacionesDesdeDB();
+  } catch(e) {
+    mostrarToast("Error al dar like ❌");
+  }
+}
+
+async function darDislike(id){
+  const post = publicaciones[id];
+  try {
+    await fetch(`http://localhost:3000/publicaciones/unlike/${post._id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usuarioId: usuarioActual._id })
+    });
+    cargarPublicacionesDesdeDB();
+  } catch(e) {
+    mostrarToast("Error al dar dislike ❌");
+  }
+}
+
+/* ================================
+   COMENTAR
+================================ */
+
+async function comentar(id){
+  const input = document.getElementById("input-"+id);
+  const texto = input.value;
+  if(texto.trim() === ""){ return; }
+  const post = publicaciones[id];
+  try {
+    await fetch('http://localhost:3000/comentarios', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        autor: usuarioActual._id,
+        publicacion: post._id,
+        contenido: texto
+      })
+    });
+    cargarPublicacionesDesdeDB();
+  } catch(e) {
+    mostrarToast("Error al comentar ❌");
+  }
+}
+
+/* ================================
+   MIS POSTS
+================================ */
+
+function cargarMisPosts(){
+  const misPublicaciones = document.getElementById("misPublicaciones");
+  misPublicaciones.innerHTML = "";
+
+  const mios = publicaciones.filter(p => p.autor?._id === usuarioActual._id);
+
+  if(mios.length === 0){
+    misPublicaciones.innerHTML = "Aún no tienes publicaciones";
+    return;
+  }
+
+  mios.forEach(p => {
+    const idReal = publicaciones.indexOf(p);
+    misPublicaciones.innerHTML += `
+    <div class="mini-post" onclick="abrirPostModal(${idReal})">
+      🧀 ${escaparHTML(p.contenido || '')}
+    </div>`;
+  });
+}
+
+/* ================================
+   MODAL POST
+================================ */
+
+function abrirPostModal(id){
+  const p = publicaciones[id];
+  let comentariosHTML = "";
+
+  p.comentarios?.forEach(c => {
+    comentariosHTML += `
+    <div class="comentario">
+      <div class="usuario">${c.autor?.nombre || 'Usuario'}</div>
+      <div>${escaparHTML(c.contenido || '')}</div>
+    </div>`;
+  });
+
+  document.getElementById("contenidoModalPost").innerHTML = `
+  <div class="post">
+    <div class="post-header">
+      <img src="${p.autor?.fotoPerfil || 'https://i.imgur.com/2DhmtJ4.png'}">
+      <div>
+        <h2>${p.autor?.nombre || 'Usuario'}</h2>
+        <div class="fecha">${formatearFecha(p.fechaCreacion)}</div>
+      </div>
+    </div>
+    <div class="post-text">${pintarHashtags(p.contenido || '')}</div>
+    ${p.imagen ? `<img class="post-img" src="${p.imagen}">` : ""}
+    <div class="reacciones">
+      <span>❤️ ${p.likes?.length || 0}</span>
+      <span>👎 ${p.dislikes?.length || 0}</span>
+      <span>💬 ${p.comentarios?.length || 0}</span>
+    </div>
+    <div style="margin-top:20px;">
+      <h3>Comentarios</h3>
+      ${comentariosHTML || "Sin comentarios aún"}
+    </div>
+  </div>`;
+
+  document.getElementById("modalPost").classList.add("active");
+}
+
+/* ================================
+   CARGAR PERFILES
+================================ */
+
+async function cargarPerfiles(){
+  try {
+    const res = await fetch('http://localhost:3000/usuarios');
+    const usuarios = await res.json();
+    const listaPerfiles = document.getElementById("listaPerfiles");
+    listaPerfiles.innerHTML = "";
+
+    usuarios.forEach(u => {
+      listaPerfiles.innerHTML += `
+      <div class="mini-post" onclick="abrirPerfil('${u._id}')">
+        👤 ${u.nombre}
+      </div>`;
+    });
+  } catch(e) {
+    console.error('Error cargando perfiles', e);
+  }
+}
+
+/* ================================
+   ABRIR PERFIL
+================================ */
+
+async function abrirPerfil(id){
+  try {
+    const res = await fetch('http://localhost:3000/usuarios');
+    const usuarios = await res.json();
+    const usuario = usuarios.find(u => u._id === id);
+    const postsUsuario = publicaciones.filter(p => p.autor?._id === id);
+
+    let postsHTML = "";
+    postsUsuario.forEach(p => {
+      postsHTML += `<div class="mini-post">🧀 ${escaparHTML(p.contenido || '')}</div>`;
+    });
+
+    document.getElementById("contenidoPerfil").innerHTML = `
+    <div class="perfil-publico">
+      <img src="${usuario.fotoPerfil || 'https://i.imgur.com/2DhmtJ4.png'}">
+      <h2>${usuario.nombre}</h2>
+      <p>${usuario.bio || ''}</p>
+      <br>
+      <h3>Publicaciones</h3>
+      ${postsHTML || "No tiene publicaciones"}
+    </div>`;
+
+    document.getElementById("modalPerfil").classList.add("active");
+  } catch(e) {
+    console.error('Error abriendo perfil', e);
+  }
+}
+
+/* ================================
+   BUSCADOR
+================================ */
+
+document.getElementById("buscar").addEventListener("keyup", function(){
+  const texto = this.value.toLowerCase();
+  const perfiles = document.querySelectorAll("#listaPerfiles .mini-post");
+  perfiles.forEach(p => {
+    p.style.display = p.textContent.toLowerCase().includes(texto) ? "block" : "none";
+  });
+});
+
+/* ================================
+   EDITAR POST
+================================ */
+
+function editarPost(id){
+  const post = publicaciones[id];
+  if(post.autor?._id !== usuarioActual._id){
+    mostrarToast("No puedes editar esto 🚫");
+    return;
+  }
+  postEditando = id;
+  document.getElementById("editTexto").value = post.contenido;
+  document.getElementById("modalEditarPost").classList.add("active");
+}
+
+function cerrarEditar(){
+  document.getElementById("modalEditarPost").classList.remove("active");
+  postEditando = null;
+}
+
+async function guardarEdicion(){
+  const texto = document.getElementById("editTexto").value;
+  if(texto.trim() === ""){
+    mostrarToast("No puede estar vacío 🚫");
+    return;
+  }
+  const post = publicaciones[postEditando];
+  try {
+    await fetch(`http://localhost:3000/publicaciones/${post._id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contenido: texto })
+    });
+    cerrarEditar();
+    mostrarToast("Publicación editada ✏️");
+    cargarPublicacionesDesdeDB();
+  } catch(e) {
+    mostrarToast("Error al editar ❌");
+  }
+}
+
+/* ================================
+   BORRAR POST
+================================ */
+
+function borrarPost(id){
+  const post = publicaciones[id];
+  if(post.autor?._id !== usuarioActual._id){
+    mostrarToast("No puedes borrar esto 🚫");
+    return;
+  }
+  postBorrando = id;
+  document.getElementById("modalBorrarPost").classList.add("active");
+}
+
+function cerrarBorrar(){
+  document.getElementById("modalBorrarPost").classList.remove("active");
+  postBorrando = null;
+}
+
+async function confirmarBorrado(){
+  const post = publicaciones[postBorrando];
+  try {
+    await fetch(`http://localhost:3000/publicaciones/${post._id}`, {
+      method: 'DELETE'
+    });
+    cerrarBorrar();
+    mostrarToast("Publicación eliminada 🗑️");
+    cargarPublicacionesDesdeDB();
+  } catch(e) {
+    mostrarToast("Error al eliminar ❌");
+  }
+}
+
+/* ================================
+   MODALES
+================================ */
+
+document.getElementById("fotoPerfil").addEventListener("click", ()=>{
+  document.getElementById("imagenModal").src = document.getElementById("fotoPerfil").src;
+  document.getElementById("imageModal").classList.add("active");
+});
+
+document.getElementById("cerrarModal").addEventListener("click", ()=>{
+  document.getElementById("imageModal").classList.remove("active");
+});
+
+document.getElementById("imageModal").addEventListener("click", (e)=>{
+  if(e.target === document.getElementById("imageModal")){
+    document.getElementById("imageModal").classList.remove("active");
+  }
+});
+
+document.getElementById("cerrarPerfil").addEventListener("click", ()=>{
+  document.getElementById("modalPerfil").classList.remove("active");
+});
+
+document.getElementById("modalPerfil").addEventListener("click", (e)=>{
+  if(e.target === document.getElementById("modalPerfil")){
+    document.getElementById("modalPerfil").classList.remove("active");
+  }
+});
+
+document.getElementById("cerrarModalPost").addEventListener("click", ()=>{
+  document.getElementById("modalPost").classList.remove("active");
+});
+
+document.getElementById("modalPost").addEventListener("click", (e)=>{
+  if(e.target === document.getElementById("modalPost")){
+    document.getElementById("modalPost").classList.remove("active");
+  }
+});
+
+/* ================================
+   AUTO RESIZE TEXTAREA
+================================ */
+
+document.addEventListener("input", function(e){
+  if(e.target.tagName.toLowerCase() === "textarea"){
+    e.target.style.height = "auto";
+    e.target.style.height = e.target.scrollHeight + "px";
+  }
+});
+
+/* ================================
+   DIAGRAMA
+================================ */
+
+function abrirDiagrama(){
+  document.getElementById("ventanaDiagrama").style.display = "flex";
+}
+
+function cerrarDiagrama(){
+  document.getElementById("ventanaDiagrama").style.display = "none";
+}
+
+/* ================================
+   INICIAR
+================================ */
+
+cargarPerfil();
+cargarPublicacionesDesdeDB();
+
+</script>
+
+</body>
+</html>
